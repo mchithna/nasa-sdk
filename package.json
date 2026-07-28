@@ -1,0 +1,35 @@
+{
+  "name": "nasa-sdk",
+  "version": "1.0.0",
+  "description": "A modular, strongly-typed Node.js API wrapper for official NASA APIs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mchithna/nasa-sdk.git"
+  },
+  "keywords": [
+    "nasa",
+    "sdk",
+    "api",
+    "space",
+    "apod",
+    "mars-rover",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mchithna/nasa-sdk/issues"
+  },
+  "homepage": "https://github.com/mchithna/nasa-sdk#readme",
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^7.0.2"
+  }
+}
