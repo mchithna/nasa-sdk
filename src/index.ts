@@ -4,4 +4,6 @@
  */
 
 export * from './core/errors.js';
+export * from './utils/queryBuilder.js';
+
 
