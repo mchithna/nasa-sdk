@@ -3,4 +3,5 @@
  * @packageDocumentation
  */
 
-// Core exports will be populated during Phase 1 development.
+export * from './core/errors.js';
+
