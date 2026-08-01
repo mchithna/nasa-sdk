@@ -1,0 +1,102 @@
+/**
+ * @fileoverview Main entry point class for the NASA SDK.
+ */
+
+import { request, RequestOptions, DEFAULT_BASE_URL } from './core/httpClient.js';
+import { RateLimitTracker } from './core/rateLimit.js';
+import { QueryParameters } from './utils/queryBuilder.js';
+
+/**
+ * Configuration options for initializing a `NasaClient` instance.
+ */
+export interface NasaClientConfig {
+  /**
+   * NASA API key used to authenticate request endpoints.
+   * Defaults to NASA's public `'DEMO_KEY'`.
+   */
+  apiKey?: string;
+
+  /**
+   * Optional base URL for the NASA API endpoints.
+   * Defaults to `'https://api.nasa.gov'`.
+   */
+  baseUrl?: string;
+
+  /**
+   * Optional boolean flag to enable debug console logging.
+   * Defaults to `false`.
+   */
+  debug?: boolean;
+}
+
+/**
+ * Main client for interacting with NASA APIs.
+ *
+ * Provides access to rate limit metrics and central HTTP request execution.
+ */
+export class NasaClient {
+  /**
+   * The NASA API key configured for requests.
+   */
+  public readonly apiKey: string;
+
+  /**
+   * Base URL configured for NASA API requests.
+   */
+  public readonly baseUrl: string;
+
+  /**
+   * Boolean flag indicating whether debug logging is enabled.
+   */
+  public readonly debug: boolean;
+
+  /**
+   * Public `RateLimitTracker` instance allowing developers to inspect current rate limits (`nasa.rateLimits`).
+   */
+  public readonly rateLimits: RateLimitTracker;
+
+  /**
+   * Creates an instance of `NasaClient`.
+   *
+   * @param config - Optional configuration options object.
+   */
+  constructor(config: NasaClientConfig = {}) {
+    this.apiKey = config.apiKey ?? 'DEMO_KEY';
+    this.baseUrl = config.baseUrl ?? DEFAULT_BASE_URL;
+    this.debug = config.debug ?? false;
+    this.rateLimits = new RateLimitTracker();
+  }
+
+  /**
+   * Private internal method that executes HTTP requests using the client's API key and rate limit tracker.
+   *
+   * @template T - Expected JSON response payload type.
+   * @param endpoint - API endpoint path or full URL.
+   * @param params - Optional query parameters.
+   * @param fetchOptions - Optional native fetch request configuration options.
+   * @returns Promise resolving to the typed JSON response payload of type `T`.
+   */
+  protected async _request<T>(
+    endpoint: string,
+    params: QueryParameters = {},
+    fetchOptions?: RequestInit
+  ): Promise<T> {
+    if (this.debug) {
+      console.log(`[NasaClient Debug] Executing request to: ${endpoint}`, params);
+    }
+
+    const options: RequestOptions = {
+      endpoint,
+      params,
+      apiKey: this.apiKey,
+      rateLimitTracker: this.rateLimits,
+      baseUrl: this.baseUrl,
+    };
+
+    if (fetchOptions !== undefined) {
+      options.fetchOptions = fetchOptions;
+    }
+
+    return request<T>(options);
+  }
+}
