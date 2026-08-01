@@ -14,6 +14,14 @@ export default NasaClient;
 // Main client named exports
 export { NasaClient, type NasaClientConfig } from './NasaClient.js';
 
+// Services
+export { ApodService } from './services/ApodService.js';
+export {
+  type ApodResponse,
+  type ApodOptions,
+  type ApodDateRangeOptions,
+} from './types/apod.types.js';
+
 // Custom Error classes
 export {
   NasaError,

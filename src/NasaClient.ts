@@ -5,6 +5,7 @@
 import { request, RequestOptions, DEFAULT_BASE_URL } from './core/httpClient.js';
 import { RateLimitTracker } from './core/rateLimit.js';
 import { QueryParameters } from './utils/queryBuilder.js';
+import { ApodService } from './services/ApodService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -56,6 +57,11 @@ export class NasaClient {
   public readonly rateLimits: RateLimitTracker;
 
   /**
+   * Astronomy Picture of the Day (APOD) service interface (`nasa.apod`).
+   */
+  public readonly apod: ApodService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -65,6 +71,9 @@ export class NasaClient {
     this.baseUrl = config.baseUrl ?? DEFAULT_BASE_URL;
     this.debug = config.debug ?? false;
     this.rateLimits = new RateLimitTracker();
+
+    // Initialize APOD service bound to internal _request handler
+    this.apod = new ApodService(this._request.bind(this));
   }
 
   /**
