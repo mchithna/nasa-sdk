@@ -1,17 +1,46 @@
 /**
- * @fileoverview Main entry point for the nasa-sdk library.
+ * @fileoverview Public API entry point for the nasa-sdk library.
+ * Exports the primary `NasaClient` class as default and named export, alongside custom error classes,
+ * rate limit tracking utilities, and helper functions.
+ *
  * @packageDocumentation
  */
 
-export * from './NasaClient.js';
-export * from './core/errors.js';
-export * from './core/httpClient.js';
-export * from './core/rateLimit.js';
-export * from './utils/queryBuilder.js';
-export * from './utils/validators.js';
+import { NasaClient } from './NasaClient.js';
 
+// Main client default export
+export default NasaClient;
 
+// Main client named exports
+export { NasaClient, type NasaClientConfig } from './NasaClient.js';
 
+// Custom Error classes
+export {
+  NasaError,
+  NasaApiError,
+  NasaRateLimitError,
+  NasaValidationError,
+} from './core/errors.js';
 
+// Rate limiting utilities
+export {
+  RateLimitTracker,
+  type RateLimitInfo,
+} from './core/rateLimit.js';
 
+// HTTP Client & request options
+export {
+  request,
+  type RequestOptions,
+  DEFAULT_BASE_URL,
+} from './core/httpClient.js';
 
+// Query string builder utilities & types
+export {
+  buildQueryString,
+  type QueryParameters,
+  type QueryParamValue,
+} from './utils/queryBuilder.js';
+
+// Validation helper utilities
+export { validateNasaDate } from './utils/validators.js';
