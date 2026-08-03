@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc",
     "type-check": "tsc --noEmit",
-    "playground": "npx tsx playground.ts",
+    "playground:apod": "npx tsx playground/apod.ts",
+    "playground:epic": "npx tsx playground/epic.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
