@@ -6,6 +6,7 @@ import { request, RequestOptions, DEFAULT_BASE_URL } from './core/httpClient.js'
 import { RateLimitTracker } from './core/rateLimit.js';
 import { QueryParameters } from './utils/queryBuilder.js';
 import { ApodService } from './services/ApodService.js';
+import { EpicService } from './services/EpicService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -62,6 +63,11 @@ export class NasaClient {
   public readonly apod: ApodService;
 
   /**
+   * Earth Polychromatic Imaging Camera (EPIC) service interface (`nasa.epic`).
+   */
+  public readonly epic: EpicService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -72,8 +78,9 @@ export class NasaClient {
     this.debug = config.debug ?? false;
     this.rateLimits = new RateLimitTracker();
 
-    // Initialize APOD service bound to internal _request handler
+    // Initialize services bound to internal _request handler
     this.apod = new ApodService(this._request.bind(this));
+    this.epic = new EpicService(this._request.bind(this));
   }
 
   /**

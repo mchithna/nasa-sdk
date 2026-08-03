@@ -14,13 +14,24 @@ export default NasaClient;
 // Main client named exports
 export { NasaClient, type NasaClientConfig } from './NasaClient.js';
 
-// Services
+// APOD Service & Types
 export { ApodService } from './services/ApodService.js';
 export {
   type ApodResponse,
   type ApodOptions,
   type ApodDateRangeOptions,
 } from './types/apod.types.js';
+
+// EPIC Service & Types
+export { EpicService } from './services/EpicService.js';
+export {
+  type EpicImageMetadata,
+  type EpicCoordinates3D,
+  type EpicLatLon,
+  type EpicQuaternions,
+  type EpicImageType,
+  type EpicImageFormat,
+} from './types/epic.types.js';
 
 // Custom Error classes
 export {
