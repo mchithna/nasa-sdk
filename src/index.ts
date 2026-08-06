@@ -33,6 +33,21 @@ export {
   type EpicImageFormat,
 } from './types/epic.types.js';
 
+// Mars Rover Service & Types
+export { MarsRoverService } from './services/MarsRoverService.js';
+export {
+  type MarsRoverName,
+  type MarsCameraName,
+  type MarsCameraInfo,
+  type MarsRoverSummary,
+  type MarsRoverPhoto,
+  type MarsRoverPhotosResponse,
+  type MarsManifestPhotoEntry,
+  type MarsRoverManifest,
+  type MarsRoverManifestResponse,
+  type MarsRoverPhotosOptions,
+} from './types/marsRover.types.js';
+
 // Custom Error classes
 export {
   NasaError,

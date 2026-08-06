@@ -7,6 +7,7 @@ import { RateLimitTracker } from './core/rateLimit.js';
 import { QueryParameters } from './utils/queryBuilder.js';
 import { ApodService } from './services/ApodService.js';
 import { EpicService } from './services/EpicService.js';
+import { MarsRoverService } from './services/MarsRoverService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -68,6 +69,11 @@ export class NasaClient {
   public readonly epic: EpicService;
 
   /**
+   * Mars Rover Photos and Manifests service interface (`nasa.marsRovers`).
+   */
+  public readonly marsRovers: MarsRoverService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -81,6 +87,7 @@ export class NasaClient {
     // Initialize services bound to internal _request handler
     this.apod = new ApodService(this._request.bind(this));
     this.epic = new EpicService(this._request.bind(this));
+    this.marsRovers = new MarsRoverService(this._request.bind(this));
   }
 
   /**
