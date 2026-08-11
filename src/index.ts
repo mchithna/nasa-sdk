@@ -60,6 +60,20 @@ export {
   type EstimatedDiameterRange,
 } from './types/neo.types.js';
 
+// DONKI Space Weather Service & Types
+export { DonkiService } from './services/DonkiService.js';
+export {
+  type DonkiCME,
+  type DonkiGST,
+  type DonkiCMEAnalysis,
+  type DonkiKpIndex,
+  type DonkiEnlilModel,
+  type DonkiEnlilImpact,
+  type DonkiInstrument,
+  type DonkiLinkedEvent,
+  type DonkiDateQueryOptions,
+} from './types/donki.types.js';
+
 // Custom Error classes
 export {
   NasaError,

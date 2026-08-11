@@ -11,6 +11,7 @@
     "playground:epic": "npx tsx playground/epic.ts",
     "playground:mars": "npx tsx playground/mars.ts",
     "playground:asteroids": "npx tsx playground/asteroids.ts",
+    "playground:weather": "npx tsx playground/weather.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

@@ -9,6 +9,7 @@ import { ApodService } from './services/ApodService.js';
 import { EpicService } from './services/EpicService.js';
 import { MarsRoverService } from './services/MarsRoverService.js';
 import { NeoService } from './services/NeoService.js';
+import { DonkiService } from './services/DonkiService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -80,6 +81,11 @@ export class NasaClient {
   public readonly asteroids: NeoService;
 
   /**
+   * Space Weather Database (DONKI) service interface (`nasa.weather`).
+   */
+  public readonly weather: DonkiService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -95,6 +101,7 @@ export class NasaClient {
     this.epic = new EpicService(this._request.bind(this));
     this.marsRovers = new MarsRoverService(this._request.bind(this));
     this.asteroids = new NeoService(this._request.bind(this));
+    this.weather = new DonkiService(this._request.bind(this));
   }
 
   /**
