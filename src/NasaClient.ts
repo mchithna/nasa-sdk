@@ -8,6 +8,7 @@ import { QueryParameters } from './utils/queryBuilder.js';
 import { ApodService } from './services/ApodService.js';
 import { EpicService } from './services/EpicService.js';
 import { MarsRoverService } from './services/MarsRoverService.js';
+import { NeoService } from './services/NeoService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -74,6 +75,11 @@ export class NasaClient {
   public readonly marsRovers: MarsRoverService;
 
   /**
+   * Near Earth Object (NeoWs Asteroids) service interface (`nasa.asteroids`).
+   */
+  public readonly asteroids: NeoService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -88,6 +94,7 @@ export class NasaClient {
     this.apod = new ApodService(this._request.bind(this));
     this.epic = new EpicService(this._request.bind(this));
     this.marsRovers = new MarsRoverService(this._request.bind(this));
+    this.asteroids = new NeoService(this._request.bind(this));
   }
 
   /**

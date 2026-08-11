@@ -48,6 +48,18 @@ export {
   type MarsRoverPhotosOptions,
 } from './types/marsRover.types.js';
 
+// NeoWs Asteroid Service & Types
+export { NeoService } from './services/NeoService.js';
+export {
+  type NearEarthObject,
+  type NeoFeedResponse,
+  type CloseApproachData,
+  type RelativeVelocity,
+  type MissDistance,
+  type EstimatedDiameter,
+  type EstimatedDiameterRange,
+} from './types/neo.types.js';
+
 // Custom Error classes
 export {
   NasaError,
