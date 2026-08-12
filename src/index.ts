@@ -74,6 +74,18 @@ export {
   type DonkiDateQueryOptions,
 } from './types/donki.types.js';
 
+// EONET Earth Events Service & Types
+export { EonetService } from './services/EonetService.js';
+export {
+  type EonetEvent,
+  type EonetEventsResponse,
+  type EonetEventsOptions,
+  type EonetEventStatus,
+  type EonetCategory,
+  type EonetSource,
+  type EonetGeometry,
+} from './types/eonet.types.js';
+
 // Custom Error classes
 export {
   NasaError,

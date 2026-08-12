@@ -10,6 +10,7 @@ import { EpicService } from './services/EpicService.js';
 import { MarsRoverService } from './services/MarsRoverService.js';
 import { NeoService } from './services/NeoService.js';
 import { DonkiService } from './services/DonkiService.js';
+import { EonetService } from './services/EonetService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -86,6 +87,11 @@ export class NasaClient {
   public readonly weather: DonkiService;
 
   /**
+   * Earth Observatory Natural Event Tracker (EONET v3) service interface (`nasa.earthEvents`).
+   */
+  public readonly earthEvents: EonetService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -102,6 +108,7 @@ export class NasaClient {
     this.marsRovers = new MarsRoverService(this._request.bind(this));
     this.asteroids = new NeoService(this._request.bind(this));
     this.weather = new DonkiService(this._request.bind(this));
+    this.earthEvents = new EonetService(this._request.bind(this));
   }
 
   /**
