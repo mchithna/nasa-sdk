@@ -13,6 +13,7 @@
     "playground:asteroids": "npx tsx playground/asteroids.ts",
     "playground:weather": "npx tsx playground/weather.ts",
     "playground:earthEvents": "npx tsx playground/earthEvents.ts",
+    "playground:media": "npx tsx playground/media.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
