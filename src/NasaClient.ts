@@ -11,6 +11,7 @@ import { MarsRoverService } from './services/MarsRoverService.js';
 import { NeoService } from './services/NeoService.js';
 import { DonkiService } from './services/DonkiService.js';
 import { EonetService } from './services/EonetService.js';
+import { MediaService } from './services/MediaService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -30,7 +31,6 @@ export interface NasaClientConfig {
 
   /**
    * Optional boolean flag to enable debug console logging.
-   * Defaults to `false`.
    */
   debug?: boolean;
 }
@@ -92,6 +92,11 @@ export class NasaClient {
   public readonly earthEvents: EonetService;
 
   /**
+   * NASA Image and Video Library service interface (`nasa.media`).
+   */
+  public readonly media: MediaService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -109,6 +114,7 @@ export class NasaClient {
     this.asteroids = new NeoService(this._request.bind(this));
     this.weather = new DonkiService(this._request.bind(this));
     this.earthEvents = new EonetService(this._request.bind(this));
+    this.media = new MediaService(this._request.bind(this));
   }
 
   /**

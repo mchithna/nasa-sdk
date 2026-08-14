@@ -86,6 +86,21 @@ export {
   type EonetGeometry,
 } from './types/eonet.types.js';
 
+// NASA Image and Video Library Service & Types
+export { MediaService } from './services/MediaService.js';
+export {
+  type MediaSearchResponse,
+  type MediaAssetResponse,
+  type MediaSearchCollection,
+  type MediaSearchItem,
+  type MediaItemData,
+  type MediaItemLink,
+  type MediaAssetCollection,
+  type MediaAssetFile,
+  type MediaSearchOptions,
+  type MediaType,
+} from './types/media.types.js';
+
 // Custom Error classes
 export {
   NasaError,
