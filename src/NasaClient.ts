@@ -12,6 +12,7 @@ import { NeoService } from './services/NeoService.js';
 import { DonkiService } from './services/DonkiService.js';
 import { EonetService } from './services/EonetService.js';
 import { MediaService } from './services/MediaService.js';
+import { PowerService } from './services/PowerService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -97,6 +98,11 @@ export class NasaClient {
   public readonly media: MediaService;
 
   /**
+   * Prediction Of Worldwide Energy Resources (POWER) service interface (`nasa.power`).
+   */
+  public readonly power: PowerService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -115,6 +121,7 @@ export class NasaClient {
     this.weather = new DonkiService(this._request.bind(this));
     this.earthEvents = new EonetService(this._request.bind(this));
     this.media = new MediaService(this._request.bind(this));
+    this.power = new PowerService(this._request.bind(this));
   }
 
   /**

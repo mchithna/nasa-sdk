@@ -101,6 +101,18 @@ export {
   type MediaType,
 } from './types/media.types.js';
 
+// NASA POWER Climate & Solar Service & Types
+export { PowerService } from './services/PowerService.js';
+export {
+  type PowerDailyPointResponse,
+  type PowerDailyPointProperties,
+  type PowerDailyPointOptions,
+  type PowerCommunity,
+  type PowerParameterMeta,
+  type PowerGeometry,
+  type PowerHeader,
+} from './types/power.types.js';
+
 // Custom Error classes
 export {
   NasaError,
