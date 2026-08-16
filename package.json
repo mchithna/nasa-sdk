@@ -14,6 +14,7 @@
     "playground:weather": "npx tsx playground/weather.ts",
     "playground:earthEvents": "npx tsx playground/earthEvents.ts",
     "playground:media": "npx tsx playground/media.ts",
+    "playground:power": "npx tsx playground/power.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
