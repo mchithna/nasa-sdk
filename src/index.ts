@@ -65,6 +65,10 @@ export { DonkiService } from './services/DonkiService.js';
 export {
   type DonkiCME,
   type DonkiGST,
+  type DonkiFLR,
+  type DonkiSEP,
+  type DonkiNotification,
+  type DonkiNotificationType,
   type DonkiCMEAnalysis,
   type DonkiKpIndex,
   type DonkiEnlilModel,

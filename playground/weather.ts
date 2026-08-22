@@ -1,7 +1,7 @@
 import { NasaClient } from '../src/index.js';
 
 /**
- * Independent playground test script for DONKI Space Weather service.
+ * Independent playground test script for DONKI Space Weather Solar Flares service.
  */
 (async (): Promise<void> => {
   console.log('🚀 Initializing NASA SDK Client (Space Weather Playground)...');
@@ -19,33 +19,28 @@ import { NasaClient } from '../src/index.js';
   const startDateStr = thirtyDaysAgoDate.toISOString().split('T')[0] ?? '';
 
   try {
-    console.log(`☀️  Fetching Coronal Mass Ejections (CMEs) from ${startDateStr} to ${todayStr}...`);
-    const cmeList = await nasa.weather.getCMEs(startDateStr, todayStr);
+    console.log(`☀️  Fetching Solar Flares (FLRs) from ${startDateStr} to ${todayStr}...`);
+    const flrList = await nasa.weather.getFLRs(startDateStr, todayStr);
 
     console.log('\n----------------------------------------');
-    console.log(`📊 Total Coronal Mass Ejections Detected: ${cmeList.length}`);
+    console.log(`📊 Total Solar Flares Detected: ${flrList.length}`);
 
-    const firstCME = cmeList[0];
+    const firstFLR = flrList[0];
 
-    if (firstCME) {
-      const primaryAnalysis = firstCME.cmeAnalyses?.find(a => a.isMostAccurate) ?? firstCME.cmeAnalyses?.[0];
-      const speedStr = primaryAnalysis?.speed !== undefined && primaryAnalysis?.speed !== null
-        ? `${primaryAnalysis.speed} km/s`
-        : 'N/A';
-
-      console.log(`\n📌 Activity ID:      ${firstCME.activityID}`);
-      console.log(`⏰ Start Time:       ${firstCME.startTime}`);
-      console.log(`⚡ Speed:            ${speedStr}`);
-      console.log(`📍 Source Location:  ${firstCME.sourceLocation || 'N/A'}`);
-      console.log(`📂 Catalog:          ${firstCME.catalog}`);
-      console.log(`🔗 Event Details:    ${firstCME.link}`);
+    if (firstFLR) {
+      console.log(`\n📌 Solar Flare ID: ${firstFLR.flrID}`);
+      console.log(`⚡ Class Type:     ${firstFLR.classType}`);
+      console.log(`⏰ Begin Time:     ${firstFLR.beginTime}`);
+      console.log(`🔥 Peak Time:      ${firstFLR.peakTime}`);
+      console.log(`📍 Source Location: ${firstFLR.sourceLocation || 'N/A'}`);
+      console.log(`🔗 Event Details:  ${firstFLR.link}`);
     } else {
-      console.log('ℹ️  No CME events recorded in the last 30 days.');
+      console.log('ℹ️  No Solar Flare events recorded in the last 30 days.');
     }
     console.log('----------------------------------------\n');
 
     console.log('🚦 Remaining Rate Limit Info:', nasa.rateLimits.getInfo());
   } catch (error) {
-    console.error('❌ Space Weather test failed:', error);
+    console.error('❌ Space Weather Solar Flare test failed:', error);
   }
 })();
