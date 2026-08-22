@@ -3,6 +3,20 @@
  */
 
 /**
+ * Valid space weather notification type options.
+ */
+export type DonkiNotificationType =
+  | 'all'
+  | 'FLR'
+  | 'SEP'
+  | 'CME'
+  | 'IPS'
+  | 'MPC'
+  | 'GST'
+  | 'RBE'
+  | 'report';
+
+/**
  * Instrument details attached to a space weather event.
  */
 export interface DonkiInstrument {
@@ -225,6 +239,131 @@ export interface DonkiGST {
    * Array of associated linked space weather events.
    */
   linkedEvents?: DonkiLinkedEvent[];
+}
+
+/**
+ * Represents a Solar Flare (FLR) event object from NASA DONKI API.
+ */
+export interface DonkiFLR {
+  /**
+   * Unique activity ID for the Solar Flare event.
+   */
+  flrID: string;
+
+  /**
+   * Instruments used to observe the event.
+   */
+  instruments: DonkiInstrument[];
+
+  /**
+   * Flare start timestamp (ISO 8601).
+   */
+  beginTime: string;
+
+  /**
+   * Flare peak intensity timestamp (ISO 8601).
+   */
+  peakTime: string;
+
+  /**
+   * Flare end timestamp (ISO 8601), or `null` if ongoing.
+   */
+  endTime: string | null;
+
+  /**
+   * Flare X-ray classification type (e.g. `'M3.0'`, `'X1.2'`).
+   */
+  classType: string;
+
+  /**
+   * Solar surface source location description.
+   */
+  sourceLocation: string;
+
+  /**
+   * Active region identifier number, if known.
+   */
+  activeRegionNum: number | null;
+
+  /**
+   * Array of associated linked space weather events.
+   */
+  linkedEvents?: DonkiLinkedEvent[];
+
+  /**
+   * Direct URL link to the DONKI FLR event web page.
+   */
+  link: string;
+
+  /**
+   * Additional event notes.
+   */
+  note: string;
+}
+
+/**
+ * Represents a Solar Energetic Particle (SEP) event object from NASA DONKI API.
+ */
+export interface DonkiSEP {
+  /**
+   * Unique activity ID for the SEP event.
+   */
+  sepID: string;
+
+  /**
+   * Event detection timestamp (ISO 8601).
+   */
+  eventTime: string;
+
+  /**
+   * Instruments used to observe the event.
+   */
+  instruments: DonkiInstrument[];
+
+  /**
+   * Array of associated linked space weather events.
+   */
+  linkedEvents?: DonkiLinkedEvent[];
+
+  /**
+   * Direct URL link to the DONKI SEP event web page.
+   */
+  link: string;
+
+  /**
+   * Additional event notes.
+   */
+  note: string;
+}
+
+/**
+ * Represents a Space Weather Notification report object from NASA DONKI API.
+ */
+export interface DonkiNotification {
+  /**
+   * Classification type of the notification (e.g. `'FLR'`, `'CME'`, `'GST'`).
+   */
+  messageType: string;
+
+  /**
+   * Unique notification message identifier string.
+   */
+  messageID: string;
+
+  /**
+   * Direct URL web link to the official report message.
+   */
+  messageURL: string;
+
+  /**
+   * Timestamp when the notification message was issued (ISO 8601).
+   */
+  messageIssueTime: string;
+
+  /**
+   * Full textual body content of the notification report.
+   */
+  messageBody: string;
 }
 
 /**
