@@ -13,6 +13,7 @@ import { DonkiService } from './services/DonkiService.js';
 import { EonetService } from './services/EonetService.js';
 import { MediaService } from './services/MediaService.js';
 import { PowerService } from './services/PowerService.js';
+import { TechportService } from './services/TechportService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -103,6 +104,11 @@ export class NasaClient {
   public readonly power: PowerService;
 
   /**
+   * NASA Technology Projects (TechPort) service interface (`nasa.techport`).
+   */
+  public readonly techport: TechportService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -122,6 +128,7 @@ export class NasaClient {
     this.earthEvents = new EonetService(this._request.bind(this));
     this.media = new MediaService(this._request.bind(this));
     this.power = new PowerService(this._request.bind(this));
+    this.techport = new TechportService(this._request.bind(this));
   }
 
   /**

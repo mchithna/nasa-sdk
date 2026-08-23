@@ -117,6 +117,18 @@ export {
   type PowerHeader,
 } from './types/power.types.js';
 
+// NASA TechPort Technology Projects Service & Types
+export { TechportService } from './services/TechportService.js';
+export {
+  type TechportProjectsResponse,
+  type TechportProjectResponse,
+  type TechportProjectSummary,
+  type TechportProjectDetails,
+  type TechportOrganization,
+  type TechportTaxonomyNode,
+  type TechportDestination,
+} from './types/techport.types.js';
+
 // Custom Error classes
 export {
   NasaError,
