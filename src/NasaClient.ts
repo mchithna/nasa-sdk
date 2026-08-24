@@ -14,6 +14,7 @@ import { EonetService } from './services/EonetService.js';
 import { MediaService } from './services/MediaService.js';
 import { PowerService } from './services/PowerService.js';
 import { TechportService } from './services/TechportService.js';
+import { SsdService } from './services/SsdService.js';
 
 /**
  * Configuration options for initializing a `NasaClient` instance.
@@ -109,6 +110,11 @@ export class NasaClient {
   public readonly techport: TechportService;
 
   /**
+   * Solar System Dynamics (JPL SSD) service interface (`nasa.ssd`).
+   */
+  public readonly ssd: SsdService;
+
+  /**
    * Creates an instance of `NasaClient`.
    *
    * @param config - Optional configuration options object.
@@ -129,6 +135,7 @@ export class NasaClient {
     this.media = new MediaService(this._request.bind(this));
     this.power = new PowerService(this._request.bind(this));
     this.techport = new TechportService(this._request.bind(this));
+    this.ssd = new SsdService(this._request.bind(this));
   }
 
   /**

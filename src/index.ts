@@ -129,6 +129,17 @@ export {
   type TechportDestination,
 } from './types/techport.types.js';
 
+// NASA JPL Solar System Dynamics (SSD) Service & Types
+export { SsdService } from './services/SsdService.js';
+export {
+  type SsdCloseApproachResponse,
+  type SsdSentryResponse,
+  type SsdCloseApproachOptions,
+  type SsdSentryOptions,
+  type SsdSentryObject,
+  type SsdSignature,
+} from './types/ssd.types.js';
+
 // Custom Error classes
 export {
   NasaError,
