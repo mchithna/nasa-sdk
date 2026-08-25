@@ -1,27 +1,28 @@
-# nasa-sdk
+# 🚀 nasa-sdk
 
-[![npm version](https://img.shields.io/npm/v/nasa-sdk.svg)](https://www.npmjs.com/package/nasa-sdk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue.svg)](https://www.typescriptlang.org/)
+[![npm version](https://img.shields.io/npm/v/nasa-sdk.svg?style=flat-square)](https://www.npmjs.com/package/nasa-sdk)
+[![TypeScript](https://img.shields.io/badge/%3C%2F%3E-TypeScript-%230074c1.svg?style=flat-square)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/mchithna/nasa-sdk/ci.yml?branch=main&style=flat-square)](https://github.com/mchithna/nasa-sdk/actions)
 
-A modular, strongly-typed, production-ready Node.js API wrapper for official [NASA APIs](https://api.nasa.gov/).
-
-`nasa-sdk` provides an intuitive, zero-dependency interface to query NASA's public databases—including Astronomy Picture of the Day, Earth imagery, Near-Earth asteroids, space weather events, global natural disaster tracking, media library archives, solar climate data, and Mars rover photos—with automatic rate-limit tracking, robust error handling, and strict TypeScript types.
+A modular, strictly-typed, and zero-dependency Node.js API wrapper for official NASA APIs. Built for modern JavaScript and TypeScript projects.
 
 ---
 
-## ⚡ Features
+## ✨ Features
 
-- 🚀 **Zero Runtime Logic Dependencies:** Powered entirely by native Node.js `fetch` and web standards.
-- 🛡️ **100% Strict TypeScript:** Complete typings for all request options, parameters, and API response payloads.
-- 📚 **Comprehensive JSDoc Annotations:** Rich docstrings with `@param`, `@returns`, and `@throws` for autocomplete in IDEs.
-- 🚦 **Automatic Rate Limit Tracking:** Real-time inspection of API remaining quota via `nasa.rateLimits.getInfo()`.
-- 🌐 **Multi-Domain Routing:** Transparently routes requests across `api.nasa.gov`, `images-api.nasa.gov`, `eonet.gsfc.nasa.gov`, and `power.larc.nasa.gov`.
-- ⚠️ **Structured Error Handling:** Clean exception hierarchy distinguishing HTTP errors, rate limits, and client input validation errors.
+- **Zero Dependencies:** Built entirely on native Node.js web standards (`fetch`, `URLSearchParams`). No Axios, no Lodash, no bloat.
+- **Strictly Typed:** 100% TypeScript coverage. Extensive interfaces for all requests, responses, and API payloads. Zero `any` types.
+- **Comprehensive API Coverage:** Supports 10 distinct NASA API services across multiple subdomains.
+- **Smart Rate Limiting:** Automatically tracks and exposes your remaining NASA API rate limits.
+- **Multi-Host Routing:** Seamlessly handles requests across `api.nasa.gov`, `images-api.nasa.gov`, `eonet.gsfc.nasa.gov`, `power.larc.nasa.gov`, and `ssd-api.jpl.nasa.gov`.
+- **Detailed JSDoc:** Built-in documentation for every class, method, and property.
 
 ---
 
 ## 📦 Installation
+
+Install the package via npm:
 
 ```bash
 npm install nasa-sdk
@@ -31,202 +32,105 @@ npm install nasa-sdk
 
 ## 🚀 Quick Start
 
+Initialize the `NasaClient` with your API key (or use `'DEMO_KEY'`) and start making requests.
+
 ```typescript
 import { NasaClient } from 'nasa-sdk';
 
-// Initialize with your NASA API key (defaults to 'DEMO_KEY')
-const nasa = new NasaClient({ apiKey: 'YOUR_NASA_API_KEY' });
+async function fetchAstronomyPicture() {
+  // Initialize the client
+  const nasa = new NasaClient({
+    apiKey: 'DEMO_KEY', // Replace with your actual NASA API key
+    debug: true,        // Optional: logs request URLs to console
+  });
 
-// Fetch today's Astronomy Picture of the Day
-const apod = await nasa.apod.getToday();
-console.log(apod.title, apod.url);
+  try {
+    // Fetch today's Astronomy Picture of the Day
+    const apod = await nasa.apod.getToday();
+    
+    console.log(`Title: ${apod.title}`);
+    console.log(`Image URL: ${apod.url}`);
+    console.log(`Explanation: ${apod.explanation}`);
+    
+    // Check your remaining rate limit
+    console.log('Rate Limit Info:', nasa.rateLimits.getInfo());
+  } catch (error) {
+    console.error('Failed to fetch APOD:', error);
+  }
+}
 
-// Check remaining rate limits
-console.log(nasa.rateLimits.getInfo());
+fetchAstronomyPicture();
 ```
 
 ---
 
-## 🛰️ Services Reference
+## 🛰️ Supported APIs
 
-`nasa-sdk` organizes NASA's APIs into specialized service instances accessible directly on the `NasaClient`:
+The SDK provides organized namespaces for 10 distinct NASA data services:
 
-| Service | Namespace | API Endpoint | Description |
-| :--- | :--- | :--- | :--- |
-| **APOD** | `nasa.apod` | `/planetary/apod` | Astronomy Picture of the Day |
-| **EPIC** | `nasa.epic` | `/EPIC/api/*` | Earth Polychromatic Imaging Camera imagery & metadata |
-| **NeoWs** | `nasa.asteroids` | `/neo/rest/v1/*` | Near Earth Object asteroid feeds & JPL lookup |
-| **DONKI** | `nasa.weather` | `/DONKI/*` | Space Weather Database (Coronal Mass Ejections & Geomagnetic Storms) |
-| **EONET v3** | `nasa.earthEvents` | `eonet.gsfc.nasa.gov` | Real-time global natural disaster & environmental event tracking |
-| **Media Library** | `nasa.media` | `images-api.nasa.gov` | NASA Image and Video Library search & asset manifests |
-| **POWER** | `nasa.power` | `power.larc.nasa.gov` | Prediction Of Worldwide Energy Resources (solar & meteorology climate data) |
-| **Mars Rovers** | `nasa.marsRovers` | `/mars-photos/api/v1/*` | Mars rover photos (*Curiosity*, *Opportunity*, *Spirit*, *Perseverance*) & manifests |
-
----
-
-## 📖 Usage Examples
-
-### 1. APOD (Astronomy Picture of the Day)
-```typescript
-// Fetch APOD by specific date
-const apodDate = await nasa.apod.getByDate('2023-12-25');
-
-// Fetch a range of APOD entries
-const apodRange = await nasa.apod.getDateRange('2023-12-01', '2023-12-07');
-
-// Fetch 5 random APOD images
-const randomApods = await nasa.apod.getRandom(5);
-```
-
-### 2. EPIC (Earth Imagery from L1 Orbit)
-```typescript
-// Get latest natural color Earth images metadata from DSCOVR satellite
-const latestNatural = await nasa.epic.getLatestNatural();
-console.log(latestNatural[0].caption, latestNatural[0].date);
-
-// Build direct image URL for an EPIC record
-const imageUrl = nasa.epic.getImageUrl(latestNatural[0], 'png', 'natural');
-```
-
-### 3. NeoWs (Near Earth Object Asteroid Feed)
-```typescript
-// Query asteroids making close approach to Earth today
-const feed = await nasa.asteroids.getFeed('2026-08-11', '2026-08-11');
-console.log(`Total asteroids today: ${feed.element_count}`);
-
-// Get detailed JPL orbital data for an asteroid by ID
-const asteroid = await nasa.asteroids.getAsteroid('3542519');
-```
-
-### 4. DONKI (Space Weather Database)
-```typescript
-// Query Coronal Mass Ejection (CME) solar explosions from the past 30 days
-const cmeList = await nasa.weather.getCMEs('2026-07-12', '2026-08-11');
-console.log(`First CME Speed: ${cmeList[0]?.cmeAnalyses?.[0]?.speed} km/s`);
-
-// Query Geomagnetic Storms (GST)
-const gstList = await nasa.weather.getGSTs('2026-07-01', '2026-08-11');
-```
-
-### 5. EONET (Global Natural Event Tracker)
-```typescript
-// Fetch active ongoing natural disasters (wildfires, severe storms, volcanoes)
-const openEvents = await nasa.earthEvents.getEvents({ status: 'open', limit: 10 });
-
-openEvents.events.forEach(event => {
-  console.log(`[${event.categories[0]?.title}] ${event.title}`);
-});
-```
-
-### 6. NASA Image and Video Library
-```typescript
-// Search NASA's public media archive for images
-const searchResults = await nasa.media.search({
-  q: 'Apollo 11',
-  media_type: 'image',
-});
-console.log(searchResults.collection.items[0].data[0].title);
-
-// Get direct download asset links (.mp4, .jpg, .mp3, etc.) for a NASA ID
-const assets = await nasa.media.getAsset('PIA12345');
-```
-
-### 7. NASA POWER (Solar & Climate Data)
-```typescript
-// Fetch daily temperature (T2M) and wind speed (WS10M) for New York City
-const climateData = await nasa.power.getDailyPointData({
-  latitude: 40.7128,
-  longitude: -74.0060,
-  start: '20260801',
-  end: '20260810',
-  community: 're',
-  parameters: ['T2M', 'WS10M'],
-});
-```
-
-### 8. Mars Rover Photos
-```typescript
-// Fetch Curiosity rover photos taken on Sol 1000
-const photos = await nasa.marsRovers.getPhotos('curiosity', { sol: 1000, camera: 'navcam' });
-
-// Get rover mission status manifest
-const manifest = await nasa.marsRovers.getManifest('curiosity');
-```
+| Namespace | Service Name | Endpoints Covered |
+| :--- | :--- | :--- |
+| `nasa.apod` | **Astronomy Picture of the Day** | Images, videos, and daily metadata. |
+| `nasa.epic` | **EPIC Earth Imagery** | Natural & enhanced color Earth images from DSCOVR. |
+| `nasa.asteroids` | **NeoWs (Near Earth Objects)** | Asteroid feeds and JPL database lookups. |
+| `nasa.weather` | **DONKI Space Weather** | Solar Flares (FLR), CMEs, Solar Energetic Particles (SEP), etc. |
+| `nasa.earthEvents`| **EONET v3** | Natural disaster and environmental event tracking. |
+| `nasa.media` | **NASA Image and Video Library** | Search and asset downloads for NASA's media archive. |
+| `nasa.power` | **POWER Climate Data** | Daily point climate and solar data for renewable energy. |
+| `nasa.techport` | **NASA TechPort** | Technology project tracking and details. |
+| `nasa.ssd` | **JPL Solar System Dynamics** | Close-approach trajectories (CAD) and Sentry impact risks. |
+| `nasa.marsRovers`| **Mars Rover Photos** | Curated image feeds and rover camera manifests. |
 
 ---
 
-## 🚦 Rate Limit Tracking
+## 🛡️ Error Handling
 
-`nasa-sdk` inspects HTTP response headers (`X-RateLimit-Limit`, `X-RateLimit-Remaining`) automatically on every request:
+The SDK provides custom error classes to help you gracefully handle API failures and input validation issues:
 
-```typescript
-const info = nasa.rateLimits.getInfo();
-
-console.log(info);
-// {
-//   limit: 1000,
-//   remaining: 994,
-//   reset: null
-// }
-```
-
----
-
-## ⚠️ Error Handling
-
-`nasa-sdk` exports dedicated error classes to catch failures cleanly:
+- `NasaError`: The base class for all SDK-specific errors.
+- `NasaApiError`: Thrown when the NASA API returns a non-2xx status code. Includes `statusCode`, `endpoint`, and the parsed `responseBody`.
+- `NasaRateLimitError`: Thrown specifically when you receive a 429 status code (API rate limit exceeded).
+- `NasaValidationError`: Thrown when invalid parameters (like malformed dates or negative limits) are passed to a service method before the HTTP request is made.
 
 ```typescript
-import {
-  NasaApiError,
-  NasaRateLimitError,
-  NasaValidationError
-} from 'nasa-sdk';
+import { NasaApiError, NasaValidationError } from 'nasa-sdk';
 
 try {
-  await nasa.apod.getByDate('invalid-date');
+  await nasa.apod.getByDate('invalid-date-format');
 } catch (error) {
   if (error instanceof NasaValidationError) {
-    console.error(`Invalid client input: ${error.paramName} - ${error.message}`);
-  } else if (error instanceof NasaRateLimitError) {
-    console.error(`API rate limit exceeded!`);
+    console.error(`Validation failed for ${error.paramName}: ${error.message}`);
   } else if (error instanceof NasaApiError) {
-    console.error(`NASA API returned HTTP ${error.statusCode}: ${error.message}`);
+    console.error(`API Error ${error.statusCode}:`, error.responseBody);
   }
 }
 ```
 
 ---
 
-## 🧪 Playground Test Scripts
+## 🧪 Local Testing / Playground
 
-You can run isolated execution scripts for each service in the `playground/` directory:
-
-```bash
-npm run playground:apod         # Test APOD
-npm run playground:epic         # Test EPIC Earth Imagery
-npm run playground:asteroids    # Test NeoWs Asteroids
-npm run playground:weather      # Test DONKI Space Weather
-npm run playground:earthEvents  # Test EONET Natural Events
-npm run playground:media        # Test Media Library
-npm run playground:power        # Test POWER Climate Data
-npm run playground:mars         # Test Mars Rover Photos
-```
-
----
-
-## 🛠️ Building & Development
+The repository includes a suite of standalone test scripts to easily experiment with each API service. Clone the repo, install dev dependencies, and use the npm scripts:
 
 ```bash
-# Type check without emitting
-npm run type-check
+# Install dependencies
+npm install
 
-# Build TypeScript to dist/
-npm run build
+# Run individual playground scripts
+npm run playground:apod         # APOD service
+npm run playground:epic         # EPIC Earth Imagery
+npm run playground:asteroids    # NeoWs Asteroid Feed
+npm run playground:weather      # DONKI Space Weather
+npm run playground:earthEvents  # EONET Natural Event Tracker
+npm run playground:media        # NASA Image & Video Library
+npm run playground:power        # NASA POWER Climate Data
+npm run playground:techport     # NASA TechPort Projects
+npm run playground:ssd          # JPL Solar System Dynamics
+npm run playground:mars         # Mars Rover Photos
 ```
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the [MIT License](LICENSE).
